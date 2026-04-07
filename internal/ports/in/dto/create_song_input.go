@@ -1,8 +1,8 @@
 package dto
 
 type CreateSongInput struct {
-	Title string
+	Title  string
 	Artist string
-	Album string
-	Year int64
+	Album  string
+	Year   int64
 }

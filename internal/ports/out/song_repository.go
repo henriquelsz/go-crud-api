@@ -1,11 +1,15 @@
 package out
 
-import "github.com/henriquelsz/go-crud-api/internal/domain"
+import (
+	"context"
+
+	"github.com/henriquelsz/go-crud-api/internal/domain"
+)
 
 type SongRepository interface {
-	CreateSong(song *domain.Song) error
-	GetSongByID(id int64) (*domain.Song, error)
-	List() ([]*domain.Song, error)
-	Delete(id int64) error
-	Search(filter domain.SongFilter) ([]*domain.Song, error) 
+	CreateSong(ctx context.Context, song *domain.Song) error
+	GetSongByID(ctx context.Context, id int64) (*domain.Song, error)
+	List(ctx context.Context) ([]*domain.Song, error)
+	Delete(ctx context.Context, id int64) error
+	Search(ctx context.Context, filter domain.SongFilter) ([]*domain.Song, error)
 }
